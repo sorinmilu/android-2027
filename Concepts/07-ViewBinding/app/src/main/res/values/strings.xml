@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">View Binding</string>
+    <string name="hint_recreate">Dispozitivul se rotește: Activity și ierarhia de componente View se recreează; binding-ul se reconstruiește prin inflate în onCreate.</string>
+    <string name="stats_title">Panou inclus (PanelStatsBinding)</string>
+    <string name="stats_value_default">onCreate #%1$d — setat prin binding.statsPanel</string>
+    <string name="edittext_persistent_hint">Nota păstrată în ViewModel</string>
+    <string name="btn_refresh_rows">Adauga rand efemer</string>
+    <string name="row_title_template">Rand efemer #%1$d</string>
+    <string name="row_meta">ItemActionRowBinding.inflate</string>
+</resources>

@@ -1,0 +1,14 @@
+---
+description: When documenting or suggesting shell/ADB/Gradle commands, never rely on implicit defaults
+alwaysApply: true
+---
+
+# No command defaults
+
+When the user asks for commands (especially `adb`, emulator, Gradle install/run), do not rely on implicit defaults.
+
+- Prefer explicit targets: `adb -s <serial> …` after `adb devices`, never bare `adb install` / `adb logcat` / `adb shell` when a device must be selected.
+- Prefer explicit AVD names: `emulator -avd <name>`, not an assumed single AVD.
+- Show an inspection step first (`adb devices`, `emulator -list-avds`, etc.) and use concrete example serials/names from that output.
+- Cover both emulator and physical-device cases when install or runtime targeting is involved.
+- Do not assume “only one device is connected,” “wait-for-device is required,” or other silent defaults unless the user asks for that shortcut.

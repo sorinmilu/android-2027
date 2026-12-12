@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ViewModel</string>
+    <string name="hint_rotate">Rotiti dispozitivul si comparati ce ramane in ViewModel, in Bundle si ce se pierde.</string>
+    <string name="note_hint">Nota in ViewModel</string>
+    <string name="btn_vm_score">ViewModel: score %1$d (+1)</string>
+    <string name="btn_bundle_tally">Bundle: tally %1$d (+1)</string>
+    <string name="btn_ephemeral">Activity: ephemeral %1$d (+1)</string>
+</resources>

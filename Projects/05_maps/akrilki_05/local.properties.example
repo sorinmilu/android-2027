@@ -1,0 +1,4 @@
+## Copy this file to local.properties (gitignored) and set a Maps API key.
+## sdk.dir is normally written by Android Studio; MAPS_API_KEY is required for maps at runtime.
+sdk.dir=/path/to/Android/Sdk
+MAPS_API_KEY=YOUR_API_KEY_HERE

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Camera Capture</string>
+    <string name="btn_take_preview">Previzualizare foto</string>
+    <string name="status_idle">TakePicturePreview — bitmap in ImageView.</string>
+    <string name="status_permission_denied">Permisiune CAMERA refuzata.</string>
+    <string name="status_cancelled">Captura anulata (bitmap null).</string>
+    <string name="status_success">Bitmap TakePicturePreview: %1$d×%2$d px</string>
+</resources>

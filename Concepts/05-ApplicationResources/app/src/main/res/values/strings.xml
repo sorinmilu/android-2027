@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Application Resources</string>
+    <string name="screen_title">Resources on screen</string>
+    <string name="screen_subtitle">Strings, drawables, colors, dimens, styles, plurals, and arrays resolved for the current configuration.</string>
+
+    <string name="section_colors">Colors</string>
+    <string name="label_color_primary">primary</string>
+    <string name="label_color_on_primary">on_primary</string>
+    <string name="label_color_panel">panel_fill</string>
+
+    <string name="section_dimens">Dimensions</string>
+    <string name="dimens_caption">Icon size and panel padding come from @dimen values.</string>
+
+    <string name="section_plurals">Plurals</string>
+    <string name="button_minus">−</string>
+    <string name="button_plus">+</string>
+
+    <string name="section_array">String array</string>
+
+    <string name="locale_line">Active locale: %1$s</string>
+
+    <plurals name="item_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+
+    <string-array name="api_levels">
+        <item>API 33 — Android 13</item>
+        <item>API 34 — Android 14</item>
+        <item>API 35 — Android 15</item>
+        <item>API 36 — Android 16</item>
+    </string-array>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Resurse aplicație</string>
+    <string name="screen_title">Resurse pe ecran</string>
+    <string name="screen_subtitle">Șiruri, drawables, culori, dimensiuni, stiluri, forme de plural și tablouri de șiruri rezolvate pentru configurația curentă.</string>
+
+    <string name="section_colors">Culori</string>
+    <string name="label_color_primary">primary</string>
+    <string name="label_color_on_primary">on_primary</string>
+    <string name="label_color_panel">panel_fill</string>
+
+    <string name="section_dimens">Dimensiuni</string>
+    <string name="dimens_caption">Dimensiunea iconiței și spațierea interioară a panoului provin din valorile @dimen.</string>
+
+    <string name="section_plurals">Forme de plural</string>
+    <string name="button_minus">−</string>
+    <string name="button_plus">+</string>
+
+    <string name="section_array">Tablou de șiruri</string>
+
+    <string name="locale_line">Locale activ: %1$s</string>
+
+    <plurals name="item_count">
+        <item quantity="one">%d element</item>
+        <item quantity="few">%d elemente</item>
+        <item quantity="other">%d elemente</item>
+    </plurals>
+
+    <string-array name="api_levels">
+        <item>API 33 — Android 13</item>
+        <item>API 34 — Android 14</item>
+        <item>API 35 — Android 15</item>
+        <item>API 36 — Android 16</item>
+    </string-array>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JSON Lab</string>
+    <string name="report_loading">Citesc res/raw/sample.json …</string>
+    <string name="report_error_read">Nu am putut citi resursa raw: %1$s</string>
+</resources>

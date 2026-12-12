@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingLeanbackLauncher">
+
+  <!--
+    Pe Android, o permisiune este un drept pe care sistemul il verifica inainte ca un proces
+    sa foloseasca o resursa protejata (retea, vibratie, o componenta exportata a altei aplicatii, etc.).
+    <uses-permission> declara: „aceasta aplicatie cere dreptul X”. X poate fi definit de platforma
+    (android.permission.*) sau de un alt pachet instalat pe dispozitiv.
+  -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!--
+      com.android.vending.BILLING nu e definita aici: o inregistreaza Play Store (com.android.vending).
+      O cerem ca sa putem folosi API-ul de plati al acelui pachet. Fara aceasta linie, apelurile
+      spre componentele de billing protejate de Play Store sunt respinse de sistem.
+    -->
+    <uses-permission android:name="com.android.vending.BILLING" />
+
+  <!--
+    Afisarea notificarilor. Tag-ul uses-permission-sdk-23 o declara doar pe API 23+.
+    Pe API 33+, dreptul e si „de rulare”: pe langa declaratia din manifest, aplicatia trebuie
+    sa ceara acordul utilizatorului printr-un dialog (requestPermissions); altfel notify() e blocat.
+  -->
+    <uses-permission-sdk-23 android:name="android.permission.POST_NOTIFICATIONS" />
+
+  <!-- Caracteristici hardware/software optionale (required=false ca instalarea sa nu fie blocata) -->
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false"
+        tools:targetApi="21" />
+
+  <!-- Declara dimensiunile si densitatile de ecran suportate -->
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:anyDensity="true"
+        android:resizeable="true" />
+
+  <!-- Vizibilitate pachete (Android 11+). Fara <queries>, PackageManager nu mai vede toate aplicatiile.
+         Aici declarati ce puteti intreba: aplicatii care deschid URL https, si daca Play Store e instalat. -->
+    <queries>
+        <!-- Care aplicatii ar putea raspunde unui Intent VIEW pentru un URL https (ex. browsere). -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <!-- Doar Play Store (com.android.vending), nu orice pachet. -->
+        <package android:name="com.android.vending" />
+    </queries>
+
+    <!--
+      <application> — atribute didactice (comentariile XML nu pot sta intre atribute):
+      name = clasa Application (aici varianta implicita din framework);
+      allowBackup = backup/restore (BackupManager / adb backup);
+      appCategory = categorie pentru magazine / launcher;
+      dataExtractionRules = reguli de extragere date pe Android 12+;
+      enableOnBackInvokedCallback = noul callback de Back pe Android 13+;
+      fullBackupContent = continut backup automat pe API mai vechi;
+      hardwareAccelerated = randare GPU;
+      icon / roundIcon = iconita launcher;
+      label = numele afisat;
+      largeHeap = cere un heap Java mai mare (nu e garantie);
+      localeConfig = localizarile declarate;
+      networkSecurityConfig = politici TLS / cleartext;
+      supportsRtl = layout-uri dreapta-stanga;
+      taskAffinity = gruparea in overview / task-uri;
+      theme = tema implicita pentru activitati;
+      usesCleartextTraffic = permite HTTP necriptat (corelat cu networkSecurityConfig);
+      tools:targetApi = doar pentru lint/IDE, nu intra in APK.
+    -->
+    <application
+        android:name="android.app.Application"
+        android:allowBackup="true"
+        android:appCategory="productivity"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:hardwareAccelerated="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:localeConfig="@xml/locales_config"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@drawable/ic_launcher_round"
+        android:supportsRtl="true"
+        android:taskAffinity="ro.orliko.applicationconfiguration.tasks"
+        android:theme="@style/Theme.ManifestDemo"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="36">
+
+        <!--
+          meta-data (aici, pe <application>) este un store cheie-valoare definit la nivelul pachetului,
+          in APK, la build. Apare in PackageManager imediat dupa instalare; se citeste la runtime din
+          ApplicationInfo.metaData (cu flag-ul GET_META_DATA). Nu tine de ciclul de viata al unei
+          Activity: nu se creeaza in onCreate si nu se distruge in onDestroy. Dispare din sistem
+          abia la dezinstalarea pachetului (sau la un update care scoate aceste intrari din manifest).
+          Nu e un magazin mutabil in memorie: valorile sunt fixe in APK, nu se scriu din Java.
+        -->
+        <!-- Valoare literala (string scris direct in manifest). -->
+        <meta-data
+            android:name="ro.orliko.applicationconfiguration.META_COURSE"
+            android:value="Session 2 — Application configuration" />
+        <!-- Valoare prin referinta la o resursa (@string/...), nu text inline. -->
+        <meta-data
+            android:name="ro.orliko.applicationconfiguration.META_INSTRUCTOR_NOTE"
+            android:resource="@string/app_description" />
+
+        <!-- Biblioteca partajata a sistemului; required=false = instalarea continua daca lipseste. -->
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false" />
+
+        <!--
+          Activitatea principala.
+          exported — alte aplicatii pot porni componenta (obligatoriu true daca are intent-filter pe API 31+).
+          launchMode — singleTop: daca e deja in varful task-ului, onNewIntent in loc de o instanta noua.
+          screenOrientation — unspecified: lasa sistemul / senzorul sa aleaga.
+          windowSoftInputMode — tastatura porneste ascunsa; resize la aparitie.
+          configChanges — pentru tipurile listate, sistemul pastreaza aceeasi instanta si apeleaza
+          onConfigurationChanged in loc sa distruga/recreeze Activity (implicit: onDestroy + onCreate).
+          Daca tipurile sunt declarate aici, UI-ul se actualizeaza in acel callback.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden|locale|layoutDirection|uiMode"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="unspecified"
+            android:windowSoftInputMode="stateHidden|adjustResize">
+
+            <!-- Iconita pe ecranul Home: actiunea MAIN + categoria LAUNCHER. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Deep link: VIEW + BROWSABLE pentru manifestdemo://info. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="manifestdemo"
+                    android:host="info" />
+            </intent-filter>
+
+            <!-- meta-data atasat activitatii (nu aplicatiei); vizibil in ActivityInfo.metaData. -->
+            <meta-data
+                android:name="ro.orliko.applicationconfiguration.META_ENTRY"
+                android:value="main_activity" />
+        </activity>
+
+        <!-- A doua iconita pe launcher: acelasi MainActivity, alt nume de componenta / label. -->
+        <activity-alias
+            android:name=".MainActivityAlias"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher"
+            android:label="@string/launcher_alias_label"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+    </application>
+
+</manifest>

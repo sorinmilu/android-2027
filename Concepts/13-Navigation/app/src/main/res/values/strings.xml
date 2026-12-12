@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Navigation</string>
+    <string name="nav_home">Acasa</string>
+    <string name="nav_alt">Alternativ</string>
+    <string name="home_title">Destinatie: HomeNavFragment</string>
+    <string name="alt_title">Destinatie: AltNavFragment</string>
+    <string name="report_label">NavController:</string>
+</resources>

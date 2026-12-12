@@ -1,0 +1,40 @@
+# Gradle
+.gradle/
+**/build/
+!**/src/**/build/
+
+# Local SDK path (machine-specific)
+local.properties
+
+# API secrets (local keys; use *.example templates when present)
+**/api_key.json
+
+# Android Studio / IntelliJ
+*.iml
+.idea/
+*.ipr
+*.iws
+
+# Native / NDK
+.externalNativeBuild/
+.cxx/
+
+# Packaging / captures
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and temp
+*.log
+*.tmp
+*~
+
+# Keystores (never commit signing material)
+*.jks
+*.keystore

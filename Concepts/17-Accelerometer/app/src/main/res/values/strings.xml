@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Accelerometer</string>
+    <string name="hint_tilt">Concept #17 — inclinati dispozitivul; pe masa, axa Z ~ 9.8 m/s².</string>
+    <string name="label_x">X (m/s²):</string>
+    <string name="label_y">Y (m/s²):</string>
+    <string name="label_z">Z (m/s²):</string>
+    <string name="label_timestamp">timestamp (ns):</string>
+    <string name="value_placeholder">—</string>
+    <string name="sensor_unavailable">Accelerometru indisponibil pe acest dispozitiv.</string>
+    <string name="sensor_paused">Ascultator oprit (onPause) — reveniti in aplicatie.</string>
+</resources>

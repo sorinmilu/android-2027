@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Observable Data</string>
+    <string name="hint_observe">UI se actualizeaza prin Observer pe LiveData, fara refresh manual.</string>
+    <string name="btn_increment">MutableLiveData: score +1</string>
+    <string name="label_score">Score: %1$d</string>
+    <string name="label_status">Status: %1$s</string>
+</resources>

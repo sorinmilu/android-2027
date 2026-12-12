@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#1565C0</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="panel_fill">#E3F2FD</color>
+    <color name="body_text">#263238</color>
+    <color name="caption_text">#546E7A</color>
+    <color name="swatch_border">#90A4AE</color>
+</resources>

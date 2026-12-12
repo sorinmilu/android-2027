@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Akrilki07 Camera App</string>
+    <string name="switch_camera">Switch Camera</string>
+    <string name="take_picture">Take Picture</string>
+    <string name="flash_off">Flash: Off</string>
+    <string name="flash_auto">Flash: Auto</string>
+    <string name="flash_on">Flash: On</string>
+    <string name="camera_permission_denied">Camera permission denied</string>
+    <string name="camera_start_failed">Failed to start camera</string>
+    <string name="no_front_camera">Front camera is unavailable</string>
+    <string name="capture_in_progress">Capture already in progress</string>
+    <string name="image_saved">Image saved: %1$s</string>
+    <string name="image_save_failed">Failed to save image: %1$s</string>
+    <string name="output_dir_unavailable">Output directory is unavailable</string>
+</resources>

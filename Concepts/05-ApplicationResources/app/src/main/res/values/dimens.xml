@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="padding_standard">16dp</dimen>
+    <dimen name="section_spacing">20dp</dimen>
+    <dimen name="preview_image_size">56dp</dimen>
+    <dimen name="swatch_size">48dp</dimen>
+    <dimen name="body_text_size">14sp</dimen>
+    <dimen name="caption_text_size">12sp</dimen>
+</resources>

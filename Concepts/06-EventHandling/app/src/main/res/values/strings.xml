@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Event Handling</string>
+    <string name="hint_interact">Interactiati cu controalele de mai jos. Jurnalul inregistreaza callback-urile.</string>
+    <string name="panel_click_code">Click (cod: OnClickListener)</string>
+    <string name="panel_long_click">Apasare lunga (OnLongClickListener)</string>
+    <string name="panel_checked">Stare bifata (OnCheckedChangeListener)</string>
+    <string name="panel_text">Text (TextWatcher)</string>
+    <string name="panel_touch">Touch (OnTouchListener)</string>
+    <string name="btn_click_code">Apasa (inflate + setOnClickListener)</string>
+    <string name="btn_long_click">Tine apasat</string>
+    <string name="label_touch">Atinge aceasta zona</string>
+    <string name="btn_xml_onclick">Click din XML (android:onClick)</string>
+    <string name="checkbox_label">CheckBox</string>
+    <string name="switch_label">Switch</string>
+    <string name="edittext_hint">Scrie ceva…</string>
+</resources>

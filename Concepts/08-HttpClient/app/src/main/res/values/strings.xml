@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HTTP Client</string>
+    <string name="btn_fetch">Descarca text (GET)</string>
+    <string name="status_idle">Apasati butonul pentru un GET OkHttp.</string>
+    <string name="status_loading">Se încarcă…</string>
+</resources>

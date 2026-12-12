@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeNavFragment">
+
+  <!-- Id-urile destinatiilor trebuie sa coincida cu meniul BottomNavigationView. -->
+    <fragment
+        android:id="@+id/homeNavFragment"
+        android:name="ro.orliko.navigation.HomeNavFragment"
+        android:label="@string/nav_home">
+        <action
+            android:id="@+id/action_home_to_alt"
+            app:destination="@id/altNavFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/altNavFragment"
+        android:name="ro.orliko.navigation.AltNavFragment"
+        android:label="@string/nav_alt">
+        <action
+            android:id="@+id/action_alt_to_home"
+            app:destination="@id/homeNavFragment" />
+    </fragment>
+</navigation>

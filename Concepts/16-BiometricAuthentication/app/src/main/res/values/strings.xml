@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Biometric Auth</string>
+    <string name="btn_authenticate">Autentificare biometrica</string>
+    <string name="prompt_title">Confirmare biometrica</string>
+    <string name="prompt_subtitle">Concept #16 — BiometricPrompt</string>
+    <string name="prompt_negative">Anuleaza</string>
+    <string name="log_idle">Apasati butonul. Mai intai BiometricManager.canAuthenticate.</string>
+</resources>

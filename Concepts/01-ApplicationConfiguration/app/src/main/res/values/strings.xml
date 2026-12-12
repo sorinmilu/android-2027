@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Manifest Demo</string>
+    <string name="app_description">Minimal app that displays merged AndroidManifest configuration at runtime.</string>
+    <string name="launcher_alias_label">Alias Manifest Demo</string>
+</resources>

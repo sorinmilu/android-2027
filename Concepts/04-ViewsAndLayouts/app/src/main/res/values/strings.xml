@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Views si Layouts</string>
+    <string name="title">Views si ConstraintLayout</string>
+    <string name="panel_line1">ViewGroup: LinearLayout vertical</string>
+    <string name="panel_line2">Doua TextView-uri copii</string>
+    <string name="hint_edit">EditText (View editabil)</string>
+    <string name="button_left">Stanga</string>
+    <string name="button_right">Dreapta</string>
+    <string name="info_placeholder">Informatii din cod vor aparea aici.</string>
+</resources>
